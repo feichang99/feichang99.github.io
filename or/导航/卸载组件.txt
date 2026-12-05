@@ -1,0 +1,230 @@
+是什么?要卸载吗
+下午3:34
+Microsoft Windows Application Compatibility Fix Database 是微软官方通过 Windows 更新推送的应用程序兼容性修复数据库，建议保留，不要卸载。
+
+它是什么？
+
+• 核心作用：当你在新版 Windows 上运行老旧软件、游戏或特定硬件驱动时，系统会通过这个数据库自动识别已知的兼容性问题，并在后台套用“垫片”（Shim）修复机制，让旧程序不崩溃、正常运行。
+• 出现原因：它通常随系统更新（包括部分带外安全/兼容性更新，如修复驱动或游戏崩溃的补丁）自动安装，文件存放在 C:\Windows\AppPatch 目录下，并非流氓软件或病毒。
+
+为什么要保留？
+
+• 体积极小：它只是一个系统级的规则数据库文件，几乎不占用硬盘空间，也不会在后台消耗 CPU 或内存资源。
+• 防止程序异常：卸载后可能导致部分游戏、外设控制软件或旧版应用出现闪退、报错或无法启动的情况；而且下次检查 Windows 更新时，系统大概率还会将它重新安装回来。
+你是在 清理电脑空间，还是最近 电脑出现卡顿或软件报错 才注意到它的？告诉我具体情况，我可以帮你排查更有效的方法。
++3 个
+• 
+Reddit·r/WindowsHelp
+'Microsoft Windows Application Compatibility Fix Database ...
+The Microsoft Windows Application Compatibility Fix Database...
+• 
+Microsoft Community Hub
+Is this the Microsoft Windows Application Compatibility fix ...
+This entry is a legitimate Microsoft-issued compatibility sh...
+• 
+XDA
+Windows has a secret database that makes your old games "just work," and it's sitting on your PC right now
+Windows compatibility database: application compatibility da...
+全部显示
+怎样卸载,没有选项灰色的,用命令卸载?
+下午3:39
+“开始体验”应用（英文名 Get Started，底层组件为 MicrosoftWindows.Client.CBS）属于 Windows 核心系统组件，因此设置里的卸载按钮默认是灰色的，且强烈不建议强行卸载。
+
+为什么不能/不建议卸载？
+
+• 核心交互依赖：它不仅包含新手指引，还与 Windows 11 的开始菜单、搜索框、屏幕截图工具、Windows 备份等核心界面模块深度绑定（同属 Client.CBS 系统包）。
+• 卸载后果：强行通过命令行或第三方工具移除后，极易导致开始菜单打不开、任务栏卡死或设置界面闪退，且系统更新时会自动将其重新装回。
+• 资源占用极低：如截图所示，它仅占 2.86 MB 空间，不主动打开就不会占用后台内存和 CPU。
+
+如果你仍想尝试用命令卸载（风险自负）
+
+若你确实需要清理（例如在精简系统或排查故障），可以按以下步骤操作。操作前建议先创建系统还原点：
+1. 按 Win + X 键，选择 终端(管理员) 或 Windows PowerShell (管理员)。
+2. 输入以下命令并回车（这会尝试移除所有用户的该组件包）：powershell
+Get-AppxPackage -AllUsers *MicrosoftWindows.Client.CBS* | Remove-AppxPackage
+请谨慎使用此类代码。
+(注：在较新的 Windows 11 版本中，系统受保护机制通常会直接拦截此命令并报错“该应用是 Windows 的一部分，无法卸载”，这是正常现象。)
+
+更安全的替代方案
+
+如果你的目的是不想在开始菜单看到它或防止它在后台运行：
+• 取消固定：在开始菜单找到“开始体验”（或“入门”），右键选择 从“开始”屏幕取消固定。
+• 禁止后台权限：点击截图右侧的 ... -> 高级选项 -> 将“后台应用权限”改为 从不。
+你是觉得 C盘空间不够用，还是想要 精简系统、减少后台进程？告诉我你的具体需求，我可以给你推荐更安全有效的清理方法。
++5 个
+• 
+Reddit·r/WindowsHelp
+'Microsoft Windows Application Compatibility Fix Database ...
+All of the commands passed successfully and found no issues,
+• 
+Microsoft Community Hub
+Why is the uninstall button greyed out in Windows 11 for app removal? | Microsoft Community Hub
+Windows 11 greyed-out uninstall button: Occurs when preinsta...
+• 
+CSDN博客
+关于windows 卸载入门Get Started 应用Windows功能体验包原创
+在开始菜单右键查看. MicrosoftWindows.Client. 尝试使用dism++卸载Windows功能体验包...
+全部显示
+我要强行卸载这个
+下午3:40
+可以使用 PowerShell 管理员命令 强行卸载“Microsoft 必应”（Microsoft.BingSearch），它是独立的网页搜索集成组件，卸载后不会导致系统崩溃。
+
+卸载步骤
+
+1. 按下键盘上的 Win + X 键，点击打开 终端(管理员) 或 Windows PowerShell (管理员)。
+2. 复制并粘贴以下命令，然后按 回车键：powershell
+Get-AppxPackage -AllUsers *Microsoft.BingSearch* | Remove-AppxPackage
+请谨慎使用此类代码。
+3. 防止系统自动重装（可选）：如果你想彻底移除预置包，避免新建用户或更新时恢复，接着输入以下第二条命令并回车：powershell
+Get-AppxProvisionedPackage -Online | Where-Object {$_.PackageName -like "*Microsoft.BingSearch*"} | Remove-AppxProvisionedPackage -Online
+请谨慎使用此类代码。
+4. 完成后关闭窗口，重新打开“已安装的应用”列表即可看到它已消失。
+
+补充说明
+
+• 影响范围：卸载后，“开始”菜单搜索框里的网页搜索结果和部分必应推荐内容会被禁用，但本地文件、应用和设置搜索依然完全正常（甚至响应更快）。
+• 后续恢复：如果以后需要，随时可以在 Microsoft Store（微软商店）中搜索“Microsoft 必应”重新下载。
+命令执行后是否 成功卸载 了？如果系统提示权限不足或报错，可以把 报错信息 发给我，我帮你换用其他方法强制移除。
+运行完了以后,还在
+从截图来看，你的第二条命令已经成功执行了（显示 Online : True，说明预置包已移除），但第一条命令可能因为包名不同（例如新版本中它的内部名称不叫 Microsoft.BingSearch，或者带了 AllUsers 参数后没有加 -AllUsers 给 Remove-AppxPackage）而没有匹配到或未卸载彻底。
+请继续在当前这个 管理员 PowerShell 窗口中，按顺序执行以下两步来精准定位并强制卸载：
+
+第一步：查出它的真实包名
+
+输入以下命令并回车，列出所有名字里带 Bing 的应用包：
+powershell
+Get-AppxPackage -AllUsers *Bing* | Select-Object Name, PackageFullName
+请谨慎使用此类代码。
+
+第二步：根据查到的名称强制卸载
+
+看上面命令输出的结果里，与“必应”对应的 Name 是什么（常见的有 Microsoft.BingSearch、MicrosoftWindows.Client.WebExperience 或 Microsoft.BingNews 等），然后把下面命令中的 真实名称 替换掉并运行（注意结尾加上了 -AllUsers）：
+powershell
+Get-AppxPackage -AllUsers *真实名称* | Remove-AppxPackage -AllUsers
+请谨慎使用此类代码。
+(例如，如果查出来的 Name 包含 BingSearch，就运行 Get-AppxPackage -AllUsers *BingSearch* | Remove-AppxPackage -AllUsers)
+
+如果依然提示“无法卸载”（系统强制锁定）
+
+在 2026 年的较新 Windows 11 版本中，部分地区的版本（非欧盟区）将必应搜索设为了系统级受保护应用（NonRemovable），普通管理员权限也无法直接删。如果遇到红字报错，你可以用完全禁用它来达到同等效果（不占后台、不弹搜索）：
+1. 按 Win + R，输入 regedit 回车打开注册表。
+2. 定位到：HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\Explorer（如果右侧没有 Explorer 项，右键 Windows -> 新建 -> 项，命名为 Explorer）。
+3. 在右侧空白处右键 -> 新建 -> DWORD (32位)值，命名为 DisableSearchBoxSuggestions，双击将其数值数据改为 1。
+4. 重启电脑（或重启资源管理器），必应搜索组件就会被彻底休眠禁用。
+运行第一步的查询命令后，屏幕显示出来的 包名是什么，或者执行卸载时有没有出现 红色报错提示？发给我，我帮你写出对应的精确命令。
+已定位到它的完整包名是 Microsoft.BingSearch_1.2.162.0_x64__8wekyb3d8bbwe。之所以刚才没删掉，是因为之前的命令末尾漏掉了 -AllUsers 参数。
+请直接复制以下完整命令到当前 PowerShell 窗口中运行（直接指定完整包名最精准）：
+powershell
+Remove-AppxPackage -Package "Microsoft.BingSearch_1.2.162.0_x64__8wekyb3d8bbwe" -AllUsers
+请谨慎使用此类代码。
+
+如果运行后出现红色报错（提示“无法删除，因为它是 Windows 的一部分”）
+
+这说明微软在当前版本中给它加了系统级保护锁（NonRemovable 标记），普通管理员命令无法直接卸载。若遇到此提示，安全彻底的替代方案是通过注册表将其完全禁用（不占内存、后台零运行、彻底屏蔽搜索栏的必应联网内容）：
+1. 按 Win + X 打开 终端(管理员) 或直接用当前的 PowerShell，输入以下两行命令并回车（自动帮你添加禁用注册表项，无需手动点开注册表编辑器）：powershell
+New-Item -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Force
+Set-ItemProperty -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Name "DisableSearchBoxSuggestions" -Value 1 -Type DWord
+请谨慎使用此类代码。
+2. 重启电脑即可生效。
+(注：你在上一步顺便查出的 Microsoft.BingNews（资讯）和 Microsoft.BingWeather（天气）如果也不想要，同样可以用 Remove-AppxPackage -Package "完整包名" -AllUsers 卸载。)
+执行这条精准卸载命令后，是 成功移除 了，还是弹出了 红色报错提示？告诉我结果，如果被系统锁定且你仍想物理删除它，我可以提供进阶的解锁工具方案。
+
+卸载了,还需要啥操作吗?防止再被安装
+
+需要补充两项防自动重装设置，否则在未来的 Windows 系统大版本更新或微软商店自动更新时，它仍可能被悄悄装回来。
+
+1. 阻止系统通过更新自动“静默安装”推送应用（关键）
+
+你之前已经运行过 Remove-AppxProvisionedPackage 移除了本地预置包，接下来只需在管理员 PowerShell 中运行以下两行命令，关闭微软的“消费者体验/自动安装推荐应用”功能：
+powershell
+New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Force
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Name "DisableWindowsConsumerFeatures" -Value 1 -Type DWord
+请谨慎使用此类代码。
+
+2. 关闭微软商店的“应用自动更新”（防止商店将其拉回）
+
+1. 打开 Microsoft Store（微软商店）。
+2. 点击右上角的 个人头像 -> 设置。
+3. 将 应用更新（自动更新应用）的开关 关闭。
+
+3. （可选）禁用开始菜单的联网搜索接口
+
+为了防止即便没有必应 App，Windows 搜索框依然在后台连网请求必应数据，建议顺手执行这两行注册表命令彻底切断搜索框的网页搜索：
+powershell
+New-Item -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Force
+Set-ItemProperty -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Name "DisableSearchBoxSuggestions" -Value 1 -Type DWord
+请谨慎使用此类代码。
+(执行完后重启一下电脑，所有策略即可全面生效。)
+你是否也想顺便把刚才列表里查到的 Bing 资讯（BingNews）、Bing 天气（BingWeather） 或其他系统预装组件一起清理禁用？我可以帮你整理一条批量清理脚本。
+
+好
+
+下面为你整理了一套安全批量清理 + 防重装的 PowerShell 脚本，专门针对刚才查到的 Bing 资讯（BingNews）、Bing 天气（BingWeather），以及 Windows 常见的冗余预装应用（如新闻小组件、Clipchamp 视频剪辑、Copilot、入门提示等），不会触碰应用商店、计算器、截图工具、记事本等日常核心组件。
+
+第一步：运行批量卸载与去预置脚本
+
+1. 按 Win + X，打开 终端(管理员) 或 Windows PowerShell (管理员)。
+2. 将下面整段代码完整复制、粘贴进去，按 回车键 等待运行结束即可：
+powershell
+# 定义要安全清理的非核心预装应用列表
+$Bloatware = @(
+    "*Microsoft.BingNews*",           # 必应资讯
+    "*Microsoft.BingWeather*",        # 必应天气
+    "*Microsoft.BingSearch*",         # 必应搜索（二次确认清理）
+    "*MicrosoftWindows.Client.WebExperience*", # 任务栏资讯与小组件面板 (Widgets)
+    "*Clipchamp.Clipchamp*",          # Clipchamp 视频编辑器
+    "*Microsoft.Todos*",              # Microsoft To Do 待办
+    "*Microsoft.PowerAutomateDesktop*", # Power Automate 自动化
+    "*Microsoft.GetHelp*",            # 获取帮助
+    "*Microsoft.Getstarted*",         # 提示/入门
+    "*Microsoft.People*",             # 邮件与人脉
+    "*Microsoft.WindowsFeedbackHub*", # 反馈中心
+    "*Microsoft.Copilot*"             # Copilot 独立应用
+)
+
+foreach ($App in $Bloatware) {
+    # 1. 卸载当前及所有用户已安装的应用
+    Get-AppxPackage -AllUsers $App | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue
+    # 2. 移除系统镜像预置包（防止新建用户或小更新时自动装回）
+    Get-AppxProvisionedPackage -Online | Where-Object {$_.PackageName -like $App} | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue
+}
+Write-Host "批量清理完成！" -ForegroundColor Green
+请谨慎使用此类代码。
+(注：执行过程中如果个别包因为本机未安装或受系统锁定而跳过，脚本会自动忽略并继续执行，不会影响系统稳定性。)
+
+第二步：执行防自动重装与彻底禁用策略（若刚才已运行过可跳过）
+
+在同一窗口继续粘贴运行以下策略命令，从注册表层面锁死自动安装推荐应用和网页搜索：
+powershell
+# 1. 禁止 Windows 自动静默安装推荐/消费者应用
+New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Force | Out-Null
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -Name "DisableWindowsConsumerFeatures" -Value 1 -Type DWord
+
+# 2. 禁用开始菜单搜索框的 Bing 网页搜索联想
+New-Item -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Force | Out-Null
+Set-ItemProperty -Path "HKCU:\Software\Policies\Microsoft\Windows\Explorer" -Name "DisableSearchBoxSuggestions" -Value 1 -Type DWord
+
+# 3. 彻底关闭任务栏小组件 (Widgets) 后台进程
+New-Item -Path "HKLM:\SOFTWARE\Policies\Microsoft\Dsh" -Force | Out-Null
+Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Dsh" -Name "AllowNewsAndInterests" -Value 0 -Type DWord
+
+Write-Host "防重装策略已全部生效，请重启电脑！" -ForegroundColor Cyan
+请谨慎使用此类代码。
+
+最后一步
+
+看到蓝字提示后，重启一下电脑，你的系统就会清爽很多，且后台不再有这些组件的常驻进程。
+脚本运行后如果还有某个 特定的软件卸载不掉，或者你想 进一步清理 C 盘系统更新缓存，随时把名称发给我。
+好消息是：绝大部分操作都已经成功完成了！
+从截图来看：
+1. 批量清理完成：BingNews、BingWeather 等冗余应用包已全部清理完毕。
+2. 核心防重装策略已生效：前两条注册表（禁止自动安装推荐应用、禁用必应网页搜索）均已成功写入，没有任何报错。
+3. 仅最后一条小组件策略被拦截：红字提示 尝试执行未经授权的操作（PermissionDenied），是因为较新的 Windows 11 版本为了防篡改，对 Policies\Microsoft\Dsh（小组件策略）加了 TrustedInstaller 级别的保护锁，连普通管理员也无法直接用命令行改它。
+
+针对最后这一步的简单替代方案（无需提权，点两下鼠标即可）
+
+既然前面的脚本已经把小组件前端应用包（WebExperience）卸载掉了，你只需要在系统设置里把它的任务栏开关顺手关掉，就能达到一模一样的效果：
+1. 在桌面底部任务栏的空白处点 鼠标右键 -> 选择 任务栏设置。
+2. 在顶部“任务栏项”列表中，找到 小组件（Widgets），将其右侧的开关拨到 关。
+3. 重启一下电脑，所有清理和禁用策略就会全部正式生效。
+重启电脑后，检查一下 已安装的应用列表 和 任务栏 是否已经清爽了？如果还有其他顽固预装组件需要处理，随时告诉我。
